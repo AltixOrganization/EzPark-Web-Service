@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping(value = "/models")
+@RequestMapping("/vehicles-management/models")
 public class ModelController {
     private ModelCommandService modelCommandService;
 

@@ -1,6 +1,6 @@
 package com.ezpark.web_service.vehicles.application.internal.commandservices;
 
-import com.ezpark.web_service.parkings.application.internal.outboundservices.acl.ProfileContextFacade;
+import com.ezpark.web_service.vehicles.application.internal.outboundservices.acl.ProfileContextFacade;
 import com.ezpark.web_service.vehicles.domain.model.aggregates.Vehicle;
 import com.ezpark.web_service.vehicles.domain.model.commands.CreateVehicleCommand;
 import com.ezpark.web_service.vehicles.domain.model.commands.DeleteVehicleCommand;
@@ -22,7 +22,6 @@ public class VehicleCommandServiceImpl implements VehicleCommandService {
     private final VehicleRepository vehicleRepository;
     private final ProfileContextFacade profileContextFacade;
     private final ModelRepository modelRepository;
-
 
     @Override
     public Optional<Vehicle> handle(CreateVehicleCommand command) throws Exception {
@@ -47,20 +46,20 @@ public class VehicleCommandServiceImpl implements VehicleCommandService {
         Model model = modelRepository.findById(command.modelId())
                 .orElseThrow(ModelNotFoundException::new);
         var vehicleToUpdate = result.get();
-        try{
-            var updatedVehicle= vehicleRepository.save(vehicleToUpdate.updatedVehicle(command, model));
+        try {
+            var updatedVehicle = vehicleRepository.save(vehicleToUpdate.updatedVehicle(command, model));
             return Optional.of(updatedVehicle);
-        }catch (Exception e){
+        } catch (Exception e) {
             throw new VehicleUpdateException();
         }
     }
 
     @Override
-    public void handle(DeleteVehicleCommand command){
-        if (!vehicleRepository.existsById(command.vehicleId())) throw new VehicleNotFoundException();
+    public void handle(DeleteVehicleCommand command) {
+        if (!vehicleRepository.existsById(command.vehicleId()))
+            throw new VehicleNotFoundException();
         vehicleRepository.deleteById(command.vehicleId());
         System.out.println("Vehicle Delete");
     }
-
 
 }

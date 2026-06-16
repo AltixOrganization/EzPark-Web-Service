@@ -1,0 +1,18 @@
+package com.ezpark.web_service.reviews.interfaces.rest.transformers;
+
+import com.ezpark.web_service.reviews.domain.model.aggregate.Review;
+import com.ezpark.web_service.reviews.interfaces.rest.resources.ReviewResource;
+
+public class ReviewResourceFromEntityAssembler {
+    public static ReviewResource toResourceFromEntity(Review entity) {
+        return new ReviewResource(
+                entity.getId(),
+                entity.getRating(),
+                entity.getComment(),
+                entity.getParkingId().parkingId(),
+                entity.getProfileId().profileId(),
+                entity.getCreatedAt(),
+                entity.getUpdatedAt()
+        );
+    }
+}

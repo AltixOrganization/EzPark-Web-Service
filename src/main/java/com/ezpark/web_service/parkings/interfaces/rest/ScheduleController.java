@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = "/schedule")
+@RequestMapping("/parking-management/schedule")
 @Tag(name="Schedule", description = "Schedule Management Endpoints")
 public class ScheduleController {
     private final ScheduleCommandService scheduleCommandService;
@@ -66,7 +66,7 @@ public class ScheduleController {
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteSchedule(@PathVariable Long id) {
         var deleteScheduleCommand = new DeleteScheduleCommand(id);
         scheduleCommandService.handle(deleteScheduleCommand);

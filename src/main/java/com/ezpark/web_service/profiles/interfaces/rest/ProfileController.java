@@ -65,7 +65,7 @@ public class ProfileController {
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteProfile(@PathVariable Long id){
         var deleteProfileCommand = new DeleteProfileCommand(id);
         profileCommandService.handle(deleteProfileCommand);

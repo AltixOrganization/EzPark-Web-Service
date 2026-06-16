@@ -9,17 +9,23 @@ import com.ezpark.web_service.parkings.domain.model.commands.UpdateParkingComman
 import com.ezpark.web_service.parkings.domain.model.exceptions.*;
 import com.ezpark.web_service.parkings.domain.services.ParkingCommandService;
 import com.ezpark.web_service.parkings.infrastructure.persistence.jpa.repositories.ParkingRepository;
-import lombok.AllArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-@AllArgsConstructor
 @Service
 public class ParkingCommandServiceImpl implements ParkingCommandService {
 
     private final ParkingRepository parkingRepository;
     private final ProfileContextFacade profileContextFacade;
+
+    public ParkingCommandServiceImpl(ParkingRepository parkingRepository,
+            @Qualifier("ParkingsProfileContextFacade") ProfileContextFacade profileContextFacade) {
+        this.parkingRepository = parkingRepository;
+        this.profileContextFacade = profileContextFacade;
+    }
 
     @Override
     public Optional<Parking> handle(CreateParkingCommand command) {
@@ -46,11 +52,13 @@ public class ParkingCommandServiceImpl implements ParkingCommandService {
         try {
             var parking = result.get();
 
-            System.out.println("[DEBUG COMMAND DATA]" + command.location().address() + " " + command.location().numDirection());
+            System.out.println(
+                    "[DEBUG COMMAND DATA]" + command.location().address() + " " + command.location().numDirection());
 
             parking.updateParking(command);
 
-            System.out.println("[DEBUG ENTITY]" + parking.getLocation().getAddress() + " " + parking.getLocation().getNumDirection());
+            System.out.println("[DEBUG ENTITY]" + parking.getLocation().getAddress() + " "
+                    + parking.getLocation().getNumDirection());
 
             var updatedParking = parkingRepository.save(parking);
             return Optional.of(updatedParking);

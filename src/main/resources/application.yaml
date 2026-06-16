@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: ezpark
+  profiles:
+    active: postgres
+  servlet:
+    multipart:
+      enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: ezpark-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  ai:
+    gemini:
+      api-key: ${GOOGLE_API_KEY}
+      
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+imgbb:
+  api:
+    url: https://api.imgbb.com/1/upload
+    key: ${IMGBB_API_KEY}
+authorization:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration:
+      days: 7
+      

@@ -21,7 +21,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping(value = "/brands")
+@RequestMapping("/vehicles-management/brands")
 public class BrandController {
     private BrandCommandService brandCommandService;
     private BrandQueryService brandQueryService;

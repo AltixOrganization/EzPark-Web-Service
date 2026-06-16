@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "/parking")
+@RequestMapping("/parking-management/parking")
 @Tag(name = "Parking", description = "Parking Management Endpoints")
 public class ParkingController {
     private final ParkingCommandService parkingCommandService;
@@ -65,7 +65,7 @@ public class ParkingController {
                 .orElse(new ResponseEntity<>(HttpStatus.BAD_REQUEST));
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteParking(@PathVariable Long id) {
         var deleteParkingCommand = new DeleteParkingCommand(id);
         parkingCommandService.handle(deleteParkingCommand);

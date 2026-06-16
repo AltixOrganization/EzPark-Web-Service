@@ -6,6 +6,7 @@ import com.ezpark.web_service.iam.infrastructure.tokens.jwt.BearerTokenService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -32,6 +33,7 @@ import java.util.List;
  */
 @Configuration
 @EnableMethodSecurity
+@Order(1)
 public class WebSecurityConfiguration {
 
   private final UserDetailsService userDetailsService;
@@ -42,6 +44,7 @@ public class WebSecurityConfiguration {
 
   /**
    * This method creates the Bearer Authorization Request Filter.
+   * 
    * @return The Bearer Authorization Request Filter
    */
   @Bean
@@ -51,6 +54,7 @@ public class WebSecurityConfiguration {
 
   /**
    * This method creates the authentication manager.
+   * 
    * @param authenticationConfiguration The authentication configuration
    * @return The authentication manager
    */
@@ -62,6 +66,7 @@ public class WebSecurityConfiguration {
 
   /**
    * This method creates the authentication provider.
+   * 
    * @return The authentication provider
    */
   @Bean
@@ -74,6 +79,7 @@ public class WebSecurityConfiguration {
 
   /**
    * This method creates the password encoder.
+   * 
    * @return The password encoder
    */
   @Bean
@@ -90,20 +96,23 @@ public class WebSecurityConfiguration {
    */
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-    http.cors(corsConfigurer -> corsConfigurer.configurationSource( request -> {
+    http.cors(corsConfigurer -> corsConfigurer.configurationSource(request -> {
       var cors = new CorsConfiguration();
       cors.setAllowedOrigins(List.of("*"));
       cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE"));
       cors.setAllowedHeaders(List.of("*"));
       return cors;
-    } ));
+    }));
     http.csrf(csrfConfigurer -> csrfConfigurer.disable())
         .exceptionHandling(exceptionHandling -> exceptionHandling.authenticationEntryPoint(unauthorizedRequestHandler))
         .sessionManagement(customizer -> customizer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
             authorizeRequests -> authorizeRequests.requestMatchers(
+                "/api/auth/authentication/**",
+                "/auth/authentication/**",
                 "/api/v1/authentication/**", "/v3/api-docs/**", "/swagger-ui.html",
-                "/swagger-ui/**", "/swagger-resources/**", "/webjars/**","/authentication/**")
+                "/swagger-ui/**", "/swagger-resources/**", "/webjars/**", "/authentication/**",
+                "/api/chatbot", "/api/chatbot/**")
                 .permitAll()
                 .anyRequest()
                 .authenticated());
@@ -114,9 +123,10 @@ public class WebSecurityConfiguration {
 
   /**
    * This is the constructor of the class.
-   * @param userDetailsService The user details service
-   * @param tokenService The token service
-   * @param hashingService The hashing service
+   * 
+   * @param userDetailsService       The user details service
+   * @param tokenService             The token service
+   * @param hashingService           The hashing service
    * @param authenticationEntryPoint The authentication entry point
    */
   public WebSecurityConfiguration(
