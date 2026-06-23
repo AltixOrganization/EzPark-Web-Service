@@ -33,8 +33,6 @@ public class InMemoryConversationMemory implements ConversationMemory {
         sessions.entrySet().removeIf(entry -> entry.getValue().getLastActivity().isBefore(threshold));
     }
 
-    // Cada 30 minutos se ejecuta para limpiar sesiones inactivas por más de 30
-    // minutos
     @Scheduled(fixedRate = 1800000)
     public void cleanExpiredSessionsJob() {
         cleanExpiredSessions(1800000);

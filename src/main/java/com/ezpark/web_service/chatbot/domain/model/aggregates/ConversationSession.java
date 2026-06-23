@@ -19,6 +19,8 @@ public class ConversationSession {
     private List<Parking> lastSearchResults;
     private Map<String, Object> lastSearchCriteria;
     private LocalDateTime lastActivity;
+    private Long selectedParkingId;
+    private transient boolean searchPerformedThisTurn;
 
     public ConversationSession(String sessionId) {
         this.sessionId = sessionId;
@@ -26,6 +28,7 @@ public class ConversationSession {
         this.lastSearchResults = new ArrayList<>();
         this.lastSearchCriteria = new HashMap<>();
         this.lastActivity = LocalDateTime.now();
+        this.searchPerformedThisTurn = false;
     }
 
     public void addMessage(ChatMessage message) {
@@ -43,6 +46,7 @@ public class ConversationSession {
 
     public void setLastSearchResults(List<Parking> results) {
         this.lastSearchResults = results != null ? results : new ArrayList<>();
+        this.searchPerformedThisTurn = true;
         updateLastActivity();
     }
 

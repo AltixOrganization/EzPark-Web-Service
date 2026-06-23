@@ -9,4 +9,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ChatResponse {
     private String reply;
+    private ReservationAction action;
+
+    public ChatResponse(String reply) {
+        this.reply = reply;
+        this.action = null;
+    }
 }
